@@ -1,0 +1,653 @@
+{
+  "generatedAt": "2026-08-04T09:55:48.756941+00:00",
+  "source": {
+    "publisher": "UNESCO World Heritage Centre",
+    "dataset": "World Heritage List",
+    "landingPage": "https://whc.unesco.org/en/list/",
+    "downloadUrl": "https://whc.unesco.org/en/list/xlsx/"
+  },
+  "dataset": {
+    "rows": 1248,
+    "columns": 49,
+    "duplicateRows": 0,
+    "fields": [
+      {
+        "name": "unique_number",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          230,
+          234,
+          1590
+        ],
+        "description": "Columna 'unique_number' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "id_no",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          208,
+          211,
+          569
+        ],
+        "description": "Columna 'id_no' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "rev_bis",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 79.41,
+        "examples": [
+          "Rev",
+          "Rev",
+          "Bis"
+        ],
+        "description": "Columna 'rev_bis' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "name_en",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+          "Minaret and Archaeological Remains of Jam",
+          "Historic Centres of Berat and Gjirokastra"
+        ],
+        "description": "Columna 'name_en' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "name_fr",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Paysage culturel et vestiges archéologiques de la vallée de Bamiyan",
+          "Minaret et vestiges archéologiques de Djam",
+          "Centres historiques de Berat et de Gjirokastra"
+        ],
+        "description": "Columna 'name_fr' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "name_es",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 0.24,
+        "examples": [
+          "Paisaje cultural y vestigios arqueológicos del Valle de Bamiyán",
+          "Minarete y vestigios arqueológicos de Jam",
+          "Ciudad Museo de Gjirokastra"
+        ],
+        "description": "Columna 'name_es' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "name_ru",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 9.62,
+        "examples": [
+          "Культурный ландшафт и археологические находки в долине Бамиан",
+          "Минарет и археологические объекты в Джеме",
+          "Исторические центры Берата и Джирокастры"
+        ],
+        "description": "Columna 'name_ru' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "name_ar",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 8.57,
+        "examples": [
+          "المنظر الثقافي والبقايا الأثرية في وادي باميان",
+          "مئذنة جام  وبقاياها الاثرية",
+          "المركزان التاريخيان لبيرات وجيروكاسترا"
+        ],
+        "description": "Columna 'name_ar' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "name_zh",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 13.38,
+        "examples": [
+          "巴米扬山谷的文化景观和考古遗迹",
+          "查姆回教寺院尖塔和考古遗址",
+          "布特林特"
+        ],
+        "description": "Columna 'name_zh' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "short_description_en",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "<p>The cultural landscape and archaeological remains of the Bamiyan Valley represent the artistic and religious developments which from the 1st to the 13th centuries characterized ancient Bakhtria, integrating various cultural influences into the Gandhara school of Buddhist art. The area contains numerous Buddhist monastic ensembles and sanctuaries, as well as fortified edifices from the Islamic period. The site is also testimony to the tragic destruction by the Taliban of the two standing Buddha statues, which shook the world in March 2001.</p>",
+          "<p>The 65m-tall Minaret of Jam is a graceful, soaring structure, dating back to the 12th century. Covered in elaborate brickwork with a blue tile inscription at the top, it is noteworthy for the quality of its architecture and decoration, which represent the culmination of an architectural and artistic tradition in this region. Its impact is heightened by its dramatic setting, a deep river valley between towering mountains in the heart of the Ghur province.</p>",
+          "<p>Berat and Gjirokastra are inscribed as rare examples of an architectural character typical of the Ottoman period. Located in central Albania, Berat bears witness to the coexistence of various religious and cultural communities down the centuries. It features a castle, locally known as the Kala, most of which was built in the 13th century, although its origins date back to the 4th century BC. The citadel area numbers many Byzantine churches, mainly from the 13th century, as well as several mosques built under the Ottoman era which began in 1417. Gjirokastra, in the Drinos river valley in southern Albania, features a series of outstanding two-story houses which were developed in the 17th century. The town also retains a bazaar, an 18th-century mosque and two churches of the same period.</p>"
+        ],
+        "description": "Columna 'short_description_en' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "short_description_fr",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "<p>Le paysage culturel et les vestiges archéologiques de la vallée de Bamiyan illustrent les développements artistiques et religieux qui, du Ier au XIIIe siècle, ont caractérisé l’ancienne Bactriane, intégrant diverses influences culturelles pour former l’école d’art bouddhique du Gandhara. Le site contient plusieurs ensembles monastiques et sanctuaires bouddhistes, ainsi que des édifices fortifiés de la période islamique. Il témoigne également de la tragique destruction des deux bouddhas debout par les taliban, qui ébranla le monde en mars 2001.</p>",
+          "<p>Haut de 65m, le minaret de Djam est une construction gracieuse et élancée datant du XIIe siècle. Recouvert d’une décoration complexe en briques et portant une inscription de tuiles bleues au sommet, il est remarquable par la qualité de son architecture et de ses motifs décoratifs, qui représentent l’apogée d’une tradition artistique propre à cette région. Son impact est renforcé par un environnement spectaculaire : une vallée profonde qui s’ouvre entre d’imposantes montagnes au cœur de la province du Ghor.</p>",
+          "<p>Berat et Gjirokastra sont inscrites en tant que rares exemples d'un style architectural typique de la période ottomane. Située dans le centre de l'Albanie, Berat porte le témoignage de la coexistence de différentes communautés religieuses et culturelles au fil des siècles. Elle comprend un château, localement appelé le Kala, dont la majeure partie fut construite au XIIIe siècle, bien que ses origines remontent au IVe siècle avant JC. Le quartier de la citadelle compte de nombreuses églises byzantines, dont plusieurs du XIIIème siècle, ainsi que plusieurs mosquées construites sous l'ère ottomane qui débuta en 1417. Gjirokastra, dans la vallée de la rivière Drinos au sud de l'Albanie, comprend une série de remarquables maisons à deux étages, qui se développèrent au XVIIe siècle. La ville comprend également un bazar, une mosquée du XVIIIe siècle ainsi que deux églises de la même époque.</p>"
+        ],
+        "description": "Columna 'short_description_fr' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "short_description_es",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 2.0,
+        "examples": [
+          "<p>Este sitio es un exponente de las creaciones artísticas y religiosas características de la antigua Bactriana entre el siglo I y el XIII, en las que confluyeron distintas influencias culturales que desembocaron en la afirmación de la escuela de arte búdico del Gandhara. El sitio comprende varios conjuntos monásticos y santuarios budistas, así como edificios fortificados de la época islámica. El valle fue escenario de la trágica destrucción de las dos monumentales estatuas de Buda en pie, perpetrada por los talibanes en marzo de 2001, que causó una honda conmoción en el mundo entero.</p>",
+          "<p>Con sus 65 metros de altura, el minarete de Jam es una construcción esbelta y llena de gracia que data del siglo XII. Se distingue por la compleja decoración con ladrillo de sus paredes, rematada en la cúspide por una franja de cerámica azul con una inscripción. La calidad de su arquitectura y ornamentación es una muestra del apogeo de la tradición artística de la región. La belleza del sitio se ve realzada por su entorno espectacular: un profundo valle de imponentes laderas montañosas, situado en el centro de la provincia de Ghor.</p>",
+          "<p>Situada en el valle del río Drinos, al sur de Albania, la histórica ciudad de Gjirokastra es uno de los raros ejemplos de ciudad otomana en buen estado de conservación. Construida por latifundistas, Gjirokastra está estructurada en torno a la antigua ciudadela del siglo XIII y su arquitectura se caracteriza su casas torretas denominadas en turco kullë (“torre”). Típica ciudad balcánica, Gjirokastra posee notables ejemplos de este tipo de casas cuya construcción se remonta al siglo XVII, si bien algunas de las más sofisticadas datan de principios del siglo XIX. Una kullë típica consta de una planta baja elevada sobre el suelo, un primer piso para vivir en invierno y un segundo para la época estival. La decoración interior es muy ornamentada y comprende pinturas con motivos florales, sobre todo en las estancias destinadas a los huéspedes. Gjirokastra cuenta también con un bazar, una mezquita y dos iglesias del siglo XVIII.</p>"
+        ],
+        "description": "Columna 'short_description_es' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "short_description_ru",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 9.05,
+        "examples": [
+          "<p>Культурный ландшафт и археологические находки в долине Бамиан иллюстрируют развитие искусства и религии древней Бактрии с I до XIII вв., где различные культурные влияния интегрировались в гандхарскую школу буддийского искусства. Район содержит множество буддийских монастырских ансамблей и святилищ, укрепленных зданий, относящихся к мусульманскому периоду. Этот объект был свидетелем трагического разрушения талибами двух статуй стоящего Будды, которое шокировало мир в марте 2001 г.</p>",
+          "<p>65-метровый минарет Джема – грациозное и как бы парящее в воздухе сооружение, построенное в XII в. Имеющий тщательно отделанную кирпичную поверхность с надписями по голубой плитке на завершении, минарет примечателен качеством своей архитектуры и отделки, представляющих кульминацию архитектурно-художественной традиции этого региона. Впечатление от минарета усиливается благодаря его нахождению в выразительном окружении, в глубокой речной долине, обрамленной высокими горами в самом сердце провинции Гур.</p>",
+          "<p>Исторические центры Берата и Джирокастры являются добавлением городского центра Берата к центру Джирокастры, уже включенному в Список в 2005 году как редкий образец хорошо сохранившегося поселения оттоманского периода. Берат, расположенный в центральной части Албании, свидетельствует о многовековом сосуществовании различных религий и культурных общин. В этом городе с населением в 64 000 человек высится замок - Кала. Его основная часть относится к XIII веку, хотя строительство сооружения началось в IV веке до н.э. В районе цитадели возведены многочисленные византийские церкви, относящиеся по большей части к XIII веку, во многих из них сохранились ценные настенные росписи и иконы. Здесь находятся и несколько мечетей, построенных в оттоманский период. На территории объекта имеется несколько домов для религиозных общин. В некоторых из них в XVIII веке собирались, например, братства суфистов. Следует также отметить хорошо сохранившиеся дома, выстроенные в характерном стиле.</p>"
+        ],
+        "description": "Columna 'short_description_ru' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "short_description_ar",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 8.25,
+        "examples": [
+          "<p dir=\"rtl\">يمثّل المنظر الثقافي والبقايا الأثرية في وادي باميان التطوّر الفنيّ والدينيّ الذي ميّز (إمبراطورية) \"بختريان\" القديمة بين القرن الأول والقرن الثالث عشر، فاجتمعت التأثيرات الثقافية المختلفة لتثمر عن المدرسة البوذيّة الفنيّة في غاندهارا. يحتوي الموقع على مجمّعات رهبانية مختلفة ومقدّسات بوذية عديدة، بالإضافة إلى مبانِ معزّزة تعود إلى العصر الإسلامي. ويشهد الموقع أيضاً على الدمار المأساوي لتمثالي بوذا الواقفين، وهو دمار أقدم عليه الطالبان وهزّ العالم في آذار/ مارس من العام 2001.</p>",
+          "<p dir=\"rtl\">إن مئذنة جام بناء رشيق وممشوق؛ يبلغ ارتفاعها 65 متراً وتُرقى إلى القرن الثاني عشر. تغطيها زينة معقّدة التركيب من القرميد وتعلو قمتها كتابات بالقرميد الأزرق. تتميّز المئذنة بنوعية هندستها المعمارية ورسومها التزيينية التي تمثل قمّة التقاليد الفنية الخاصة بالمنطقة. ويزداد أثرها أهمية بفضل المحيط المذهل الذي تقع فيه، لأنها في وادٍِ عميق مفتوح بين جبال شاهقة وسط إقليم غور.</p>",
+          "<p dir=\"rtl\">يمثل المركزان التاريخيان لبيرات وجيروكاسترا (ألبانيا) امتداداً لمركز مدينة جيروكاسترا الذي سبق أن أدرِج في عام 2005، كمثال نادر عن مدينة عثمانية جيدة الصون. تقع بيرات في وسط ألبانيا، وتشهد على التعايش بين مختلف الطوائف الدينية والتيارات الثقافية منذ قرون عدة. تحصي المدينة 000 64 نسمة، وتشمل قصراً يُعرف محلياً بقصر القلعة بُُني الجزء الرئيسي منه في القرن الثالث عشر، علماً أن آثاره القديمة ترقى إلى القرن الرابع قبل الميلاد. وتشمل منطقة القلعة كنائس بيزنطية عديدة، يعود معظمها إلى القرن الثالث عشر، ويحوي عدد منها رسوماً جدارية وأيقونات قيمة. وفي المدينة أيضاً عدد من المساجد التي بُنيت في الحقبة العثمانية التي بدأت في عام 1417. تحوي بيرات كذلك بيوتاً عدة للطوائف الدينية، وقد استخدم بعضها بالأخص من جانب الأخوية الصوفية في القرن الثامن عشر، ومساكن مصانة صيانة جيدة تتسم بأسلوب متميز.</p>"
+        ],
+        "description": "Columna 'short_description_ar' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "short_description_zh",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 13.62,
+        "examples": [
+          "<p>巴米扬山谷的文化景观和考古遗址向世人展示了从公元1世纪至13世纪期间以古代巴克特里亚文化为特征的艺术和宗教发展。正是在这一发展过程中，佛教艺术的干达拉流派兼收并蓄了各种文化影响。这一地区汇集了大量的佛教寺院、庙宇，以及伊斯兰教时期的防御建筑。此遗址同时也见证了塔利班政权无情摧毁两尊立佛像的暴行。这一事件在2001年3月曾震惊世界。</p>",
+          "<p>65米高的查姆尖塔庄严肃穆，高耸入云，其历史可追溯到公元12世纪。塔外砌烧制精巧的砖石, 顶部饰有蓝色釉面的琉璃瓦铭刻建筑工艺高超，装饰精美，代表了该地区建筑和艺术的最高水平。尖塔地处古尔省(Ghur province)心脏位置，依山傍水，从狭窄河谷中拔地而起，其独特的地理环境又为之平添了几分魅力。</p>",
+          "<p>布特林特城史前就有人定居，先后为希腊殖民地、古罗马城市和主教辖区所在地。在拜占庭时期，这里曾一度非常繁荣，后被威尼斯人短期占领。中世纪后期，由于该地区变成了沼泽，所以这个城市便被遗弃了。现在的考古遗址其实就是一个废墟，展现了这个城市发展各个时期的风貌。</p>"
+        ],
+        "description": "Columna 'short_description_zh' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "justification_en",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 73.72,
+        "examples": [
+          "<p><em>Criterion (i):</em> The Buddha statues and the cave art in Bamiyan Valley are an outstanding representation of the Gandharan school in Buddhist art in the Central Asian region.</p>\n<p><em>Criterion (ii)</em> : The artistic and architectural remains of Bamiyan Valley, and an important Buddhist centre on the Silk Road, are an exceptional testimony to the interchange of Indian, Hellenistic, Roman, Sasanian influences as the basis for the development of a particular artistic expression in the Gandharan school. To this can be added the Islamic influence in a later period.</p>\n<p><em>Criterion (iii):</em> The Bamiyan Valley bears an exceptional testimony to a cultural tradition in the Central Asian region, which has disappeared.</p>\n<p><em>Criterion (iv):</em> The Bamiyan Valley is an outstanding example of a cultural landscape which illustrates a significant period in Buddhism.</p>\n<p><em>Criterion (vi):</em> The Bamiyan Valley is the most monumental expression of the western Buddhism. It was an important centre of pilgrimage over many centuries. Due to their symbolic values, the monuments have suffered at different times of their existence, including the deliberate destruction in 2001, which shook the whole world.</p>",
+          "<p><em>Criterion (ii):</em> The innovative architecture and decoration of the Minaret of Jam played a significant role in the development of the arts and architecture of the Indian sub-continent and beyond.</p>\n<p><em>Criterion (iii): </em>The Minaret of Jam and its associated archaeological remains constitute exceptional testimony to the power and quality of the Ghurid civilization that dominated its region in the 12th and 13th centuries.</p>\n<p><em>Criterion (iv): </em>The Minaret of Jam is an outstanding example of Islamic architecture and ornamentation in this region and played a significant role in their further dissemination.</p>",
+          "<p><em>Criterion (v):</em> The Madriu-Perafita-Claror Valley is a microcosm of the way its inhabitants have harvested the scarce resources of the high Pyrenees over the past millennia to create a sustainable living environment in harmony with the mountain landscape. The Valley is a reflection of an ancient communal system of land management that has survived for over 700 years.</p>"
+        ],
+        "description": "Columna 'justification_en' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "justification_fr",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 74.2,
+        "examples": [
+          "<p><em>Critère (i):</em> Les statues de Bouddha et l’art rupestre de la vallée de Bamyan sont une représentation exceptionnelle de l’école du Gandhara dans l’art bouddhique de la région d’Asie centrale.</p>\n<p><em>Critère (ii):</em> Les vestiges artistiques et architecturaux de la vallée de Bamyan, important centre bouddhiste sur la Route de la Soie, sont un témoignage exceptionnel de l’échange des influences indiennes, hellénistiques, romaines et sassanides qui ont servi de fondations à une expression artistique particulière de l’école du Gandhara. À cela s’ajoute une influence islamique ultérieure.</p>\n<p><em>Critère (iii):</em> La vallée de Bamyan est un témoignage exceptionnel d’une tradition culturelle d’Asie centrale aujourd’hui disparue.</p>\n<p><em>Critère (iv):</em> La vallée de Bamyan est un exemple exceptionnel de paysage culturel illustrant une période significative du bouddhisme.</p>\n<p><em>Critère (vi):</em> La vallée de Bamyan est l’expression monumentale la plus importante du Bouddhisme occidental. Ce fut un centre de pèlerinage essentiel sur plusieurs siècles. Les monuments, en raison de leurs valeurs symboliques, ont souffert à différentes périodes de leur histoire, notamment lors de la destruction délibérée de 2001, qui secoua le monde entier.</p>",
+          "<p><em>Critère (ii)</em> : L'architecture et la décoration innovatrices du Minaret de Djam ont joué un rôle significatif dans le développement des arts et de l'architecture du sous-continent indien et au-delà.</p>\n<p><em>Critère (iii)</em> : Le minaret de Djam et ses vestiges archéologiques associés constituent un témoignage exceptionnel de la puissance et de la qualité de la civilisation ghoride qui domina cette région aux XIIe et XIIIe siècles.</p>\n<p><em>Critère (iv)</em> : Le minaret de Djam est un exemple exceptionnel de l’architecture et de l’ornementation islamiques dans la région et joua un rôle dans leur diffusion.</p>",
+          "<p><em>Crit&egrave;re (v)&nbsp;:</em> La Vall&eacute;e du Madriu-Perafita-Claror est un microcosme de la mani&egrave;re dont ses habitants ont recueilli les rares ressources des hautes Pyr&eacute;n&eacute;es au cours des derniers mill&eacute;naires pour cr&eacute;er un environnement vivant durable, en harmonie avec le paysage de montagne. La Vall&eacute;e rappelle un ancien syst&egrave;me communal de gestion des terres qui subsiste depuis plus de 700 ans.</p>"
+        ],
+        "description": "Columna 'justification_fr' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "date_inscribed",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          2003,
+          2002,
+          2005
+        ],
+        "description": "Columna 'date_inscribed' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "secondary_dates",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 92.39,
+        "examples": [
+          "2008",
+          "1999",
+          "2000"
+        ],
+        "description": "Columna 'secondary_dates' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "danger",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          1,
+          1,
+          0
+        ],
+        "description": "Columna 'danger' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "date_end",
+        "type": "number",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 96.39,
+        "examples": [
+          2005.0,
+          2006.0,
+          2009.0
+        ],
+        "description": "Columna 'date_end' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "danger_list",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 92.47,
+        "examples": [
+          "Y 2003",
+          "Y 2002",
+          "P 1997-2005"
+        ],
+        "description": "Columna 'danger_list' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "longitude",
+        "type": "number",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 0.08,
+        "examples": [
+          67.82525,
+          64.5158888889,
+          20.1408333333
+        ],
+        "description": "Columna 'longitude' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "latitude",
+        "type": "number",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 0.08,
+        "examples": [
+          34.84694,
+          34.3964166667,
+          40.0741666667
+        ],
+        "description": "Columna 'latitude' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "area_hectares",
+        "type": "number",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 1.76,
+        "examples": [
+          158.9265,
+          70.0,
+          58.9
+        ],
+        "description": "Columna 'area_hectares' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "c1",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          1,
+          0,
+          0
+        ],
+        "description": "Columna 'c1' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "c2",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          1,
+          1,
+          0
+        ],
+        "description": "Columna 'c2' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "c3",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          1,
+          1,
+          1
+        ],
+        "description": "Columna 'c3' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "c4",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          1,
+          1,
+          1
+        ],
+        "description": "Columna 'c4' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "c5",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          0,
+          0,
+          0
+        ],
+        "description": "Columna 'c5' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "c6",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          1,
+          0,
+          0
+        ],
+        "description": "Columna 'c6' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "n7",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          0,
+          0,
+          0
+        ],
+        "description": "Columna 'n7' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "n8",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          0,
+          0,
+          0
+        ],
+        "description": "Columna 'n8' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "n9",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          0,
+          0,
+          0
+        ],
+        "description": "Columna 'n9' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "n10",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          0,
+          0,
+          0
+        ],
+        "description": "Columna 'n10' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "criteria_txt",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "(i)(ii)(iii)(iv)(vi)",
+          "(ii)(iii)(iv)",
+          "(iii)(iv)"
+        ],
+        "description": "Columna 'criteria_txt' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "category",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Cultural",
+          "Cultural",
+          "Cultural"
+        ],
+        "description": "Columna 'category' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "category_short",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "C",
+          "C",
+          "C"
+        ],
+        "description": "Columna 'category_short' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "states_name_en",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Afghanistan",
+          "Afghanistan",
+          "Albania"
+        ],
+        "description": "Columna 'states_name_en' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "states_name_fr",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Afghanistan",
+          "Afghanistan",
+          "Albanie"
+        ],
+        "description": "Columna 'states_name_fr' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "states_name_es",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Afganistán",
+          "Afganistán",
+          "Albania"
+        ],
+        "description": "Columna 'states_name_es' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "states_name_ru",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Афганистан",
+          "Афганистан",
+          "Албания"
+        ],
+        "description": "Columna 'states_name_ru' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "states_name_ar",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "أفغانستان",
+          "أفغانستان",
+          "ألبانيا"
+        ],
+        "description": "Columna 'states_name_ar' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "states_name_zh",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "阿富汗",
+          "阿富汗",
+          "阿尔巴尼亚"
+        ],
+        "description": "Columna 'states_name_zh' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "region_en",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Asia and the Pacific",
+          "Asia and the Pacific",
+          "Europe and North America"
+        ],
+        "description": "Columna 'region_en' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "region_fr",
+        "type": "string",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          "Asie et Pacifique",
+          "Asie et Pacifique",
+          "Europe et Amérique du Nord"
+        ],
+        "description": "Columna 'region_fr' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "iso_code",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 0.08,
+        "examples": [
+          "af",
+          "af",
+          "al"
+        ],
+        "description": "Columna 'iso_code' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "udnp_code",
+        "type": "string",
+        "required": false,
+        "nullable": true,
+        "nullPercentage": 0.08,
+        "examples": [
+          "afg",
+          "afg",
+          "alb"
+        ],
+        "description": "Columna 'udnp_code' del listado oficial del Patrimonio Mundial de UNESCO."
+      },
+      {
+        "name": "transboundary",
+        "type": "integer",
+        "required": true,
+        "nullable": false,
+        "nullPercentage": 0.0,
+        "examples": [
+          0,
+          0,
+          0
+        ],
+        "description": "Columna 'transboundary' del listado oficial del Patrimonio Mundial de UNESCO."
+      }
+    ]
+  }
+}

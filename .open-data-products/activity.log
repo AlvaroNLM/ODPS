@@ -1,0 +1,4 @@
+2026-08-04T09:55:49Z [FAILED] source=cli command=validate exit_code=1 duration_ms=2 message="Document validation failed" details={"document":"output\\unesco_world_heritage_odps.json","errors":9,"json":true,"spec":"odps","valid":false,"warnings":0}
+2026-08-04T09:57:24Z [FAILED] source=cli command=validate exit_code=1 duration_ms=3 message="validate failed" details={"document":".\\output\\manual_unesco_world_heritage_odps.json"}
+2026-08-04T09:57:30Z [FAILED] source=cli command=validate exit_code=1 duration_ms=3 message="Document validation failed" details={"document":".\\output\\unesco_world_heritage_odps.json","errors":9,"spec":"odps","valid":false,"warnings":0}
+2026-08-04T10:00:23Z [FAILED] source=cli command=validate exit_code=1 duration_ms=0 message="validate failed" details={"document":"odps.json","json":true}

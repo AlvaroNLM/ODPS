@@ -1,0 +1,32 @@
+{
+  "executed": true,
+  "valid": false,
+  "exitCode": 1,
+  "command": [
+    "open-data-products",
+    "validate",
+    "output\\unesco_world_heritage_odps.json",
+    "--json"
+  ],
+  "stdout": {
+    "valid": false,
+    "spec": "odps",
+    "kind": "OpenDataProduct",
+    "errors": [
+      "/product/dataContract: ODPS v4.1 uses /product/contract",
+      "/: required fields missing or invalid; expected schema, version, product",
+      "/: Additional properties are not allowed ('kind' was unexpected)",
+      "/product/dataAccess/default/description: 'UTF-8 CSV generated from the official XLSX.' is not of type 'object'",
+      "/product/dataAccess/default/description: 'UTF-8 CSV generated from the official XLSX.' is not of type 'object'",
+      "/product/dataAccess/default/format: 'text/csv' is not one of ['TOON', 'JSON', 'XML', 'CSV', 'Excel', 'zip', 'plain text', 'GraphQL', 'MCP']",
+      "/product/dataAccess/default/name: 'Normalized CSV' is not of type 'object'",
+      "/product/dataAccess/default/name: 'Normalized CSV' is not of type 'object'",
+      "/product/details/en/status: 'active' is not one of ['announcement', 'draft', 'development', 'testing', 'acceptance', 'production', 'sunset', 'retired']"
+    ],
+    "warnings": [],
+    "hints": [],
+    "path": "output\\unesco_world_heritage_odps.json",
+    "version": "4.1"
+  },
+  "stderr": null
+}
