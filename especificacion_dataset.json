@@ -1,0 +1,398 @@
+{
+  "source": {
+    "file": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\producto.json",
+    "format": "json",
+    "sizeBytes": 2610
+  },
+  "detection": {
+    "specification": "odps",
+    "kind": "OpenDataProduct",
+    "error": null
+  },
+  "validation": {
+    "valid": false,
+    "spec": "odps",
+    "kind": "OpenDataProduct",
+    "errors": [
+      "Validation errors: Product name is required; Product ID is required; Product visibility is required; Product status is required; Product type is required; Invalid visibility. Must be one of: ['private', 'invitation', 'organisation', 'dataspace', 'public']; Invalid status. Must be one of: ['announcement', 'draft', 'development', 'testing', 'acceptance', 'production', 'sunset', 'retired']"
+    ],
+    "warnings": [],
+    "hints": [],
+    "path": "producto.json",
+    "version": "4.1"
+  },
+  "sdkExplanation": "File: producto.json\nSchema: https://opendataproducts.org/v4.1/schema/odps.json\nODPS version: 4.1\nProduct id: \nProduct name: \nStatus: \nVisibility: \nType: \nComponents: 2\nCompliance level: invalid\nProduction ready: False\nData access: configured\n",
+  "product": {
+    "id": "clientes-001",
+    "name": "Dataset de clientes",
+    "description": "Información maestra de clientes para analítica interna.",
+    "type": "dataset",
+    "status": "production",
+    "version": "1.0.0",
+    "visibility": "organisation",
+    "tags": [
+      "clientes",
+      "crm",
+      "analítica"
+    ]
+  },
+  "datasetSpecification": {
+    "fields": [
+      {
+        "path": "$.product.dataContract.spec.fields[0]",
+        "name": "cliente_id",
+        "dataType": "string",
+        "description": "Identificador único del cliente.",
+        "required": true,
+        "classification": "internal",
+        "original": {
+          "name": "cliente_id",
+          "dataType": "string",
+          "description": "Identificador único del cliente.",
+          "required": true,
+          "classification": "internal"
+        }
+      },
+      {
+        "path": "$.product.dataContract.spec.fields[1]",
+        "name": "nombre",
+        "dataType": "string",
+        "description": "Nombre completo del cliente.",
+        "required": true,
+        "classification": "confidential",
+        "original": {
+          "name": "nombre",
+          "dataType": "string",
+          "description": "Nombre completo del cliente.",
+          "required": true,
+          "classification": "confidential"
+        }
+      },
+      {
+        "path": "$.product.dataContract.spec.fields[2]",
+        "name": "email",
+        "dataType": "string",
+        "description": "Correo electrónico del cliente.",
+        "required": false,
+        "classification": "personal",
+        "original": {
+          "name": "email",
+          "dataType": "string",
+          "format": "email",
+          "description": "Correo electrónico del cliente.",
+          "required": false,
+          "classification": "personal"
+        }
+      },
+      {
+        "path": "$.product.dataContract.spec.fields[3]",
+        "name": "fecha_alta",
+        "dataType": "string",
+        "description": "Fecha de incorporación del cliente.",
+        "required": true,
+        "classification": "internal",
+        "original": {
+          "name": "fecha_alta",
+          "dataType": "string",
+          "format": "date",
+          "description": "Fecha de incorporación del cliente.",
+          "required": true,
+          "classification": "internal"
+        }
+      },
+      {
+        "path": "$.product.dataContract.spec.fields[4]",
+        "name": "saldo",
+        "dataType": "number",
+        "description": "Saldo comercial acumulado.",
+        "required": false,
+        "classification": "confidential",
+        "original": {
+          "name": "saldo",
+          "dataType": "number",
+          "format": "decimal",
+          "description": "Saldo comercial acumulado.",
+          "required": false,
+          "classification": "confidential"
+        }
+      }
+    ],
+    "schemaLocations": [
+      {
+        "path": "$.schema",
+        "key": "schema",
+        "value": "https://opendataproducts.org/v4.1/schema/odps.json"
+      },
+      {
+        "path": "$.product.dataContract",
+        "key": "dataContract",
+        "value": {
+          "type": "ODCS",
+          "contractVersion": "1.0.0",
+          "spec": {
+            "dataset": "clientes",
+            "description": "Esquema lógico del dataset de clientes.",
+            "fields": [
+              {
+                "name": "cliente_id",
+                "dataType": "string",
+                "description": "Identificador único del cliente.",
+                "required": true,
+                "classification": "internal"
+              },
+              {
+                "name": "nombre",
+                "dataType": "string",
+                "description": "Nombre completo del cliente.",
+                "required": true,
+                "classification": "confidential"
+              },
+              {
+                "name": "email",
+                "dataType": "string",
+                "format": "email",
+                "description": "Correo electrónico del cliente.",
+                "required": false,
+                "classification": "personal"
+              },
+              {
+                "name": "fecha_alta",
+                "dataType": "string",
+                "format": "date",
+                "description": "Fecha de incorporación del cliente.",
+                "required": true,
+                "classification": "internal"
+              },
+              {
+                "name": "saldo",
+                "dataType": "number",
+                "format": "decimal",
+                "description": "Saldo comercial acumulado.",
+                "required": false,
+                "classification": "confidential"
+              }
+            ],
+            "primaryKey": [
+              "cliente_id"
+            ]
+          }
+        }
+      },
+      {
+        "path": "$.product.dataContract.spec",
+        "key": "spec",
+        "value": {
+          "dataset": "clientes",
+          "description": "Esquema lógico del dataset de clientes.",
+          "fields": [
+            {
+              "name": "cliente_id",
+              "dataType": "string",
+              "description": "Identificador único del cliente.",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "name": "nombre",
+              "dataType": "string",
+              "description": "Nombre completo del cliente.",
+              "required": true,
+              "classification": "confidential"
+            },
+            {
+              "name": "email",
+              "dataType": "string",
+              "format": "email",
+              "description": "Correo electrónico del cliente.",
+              "required": false,
+              "classification": "personal"
+            },
+            {
+              "name": "fecha_alta",
+              "dataType": "string",
+              "format": "date",
+              "description": "Fecha de incorporación del cliente.",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "name": "saldo",
+              "dataType": "number",
+              "format": "decimal",
+              "description": "Saldo comercial acumulado.",
+              "required": false,
+              "classification": "confidential"
+            }
+          ],
+          "primaryKey": [
+            "cliente_id"
+          ]
+        }
+      },
+      {
+        "path": "$.product.dataContract.spec.fields",
+        "key": "fields",
+        "value": [
+          {
+            "name": "cliente_id",
+            "dataType": "string",
+            "description": "Identificador único del cliente.",
+            "required": true,
+            "classification": "internal"
+          },
+          {
+            "name": "nombre",
+            "dataType": "string",
+            "description": "Nombre completo del cliente.",
+            "required": true,
+            "classification": "confidential"
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "format": "email",
+            "description": "Correo electrónico del cliente.",
+            "required": false,
+            "classification": "personal"
+          },
+          {
+            "name": "fecha_alta",
+            "dataType": "string",
+            "format": "date",
+            "description": "Fecha de incorporación del cliente.",
+            "required": true,
+            "classification": "internal"
+          },
+          {
+            "name": "saldo",
+            "dataType": "number",
+            "format": "decimal",
+            "description": "Saldo comercial acumulado.",
+            "required": false,
+            "classification": "confidential"
+          }
+        ]
+      }
+    ],
+    "accessMethods": [
+      {
+        "path": "$.product.dataAccess",
+        "value": {
+          "default": {
+            "name": {
+              "es": "Archivo JSON"
+            },
+            "description": {
+              "es": "Descarga del dataset completo en formato JSON."
+            },
+            "outputPortType": "file",
+            "format": "JSON",
+            "accessURL": "https://datos.example.com/clientes.json",
+            "authenticationMethod": "bearer-token",
+            "documentationURL": "https://docs.example.com/clientes"
+          }
+        }
+      }
+    ]
+  },
+  "references": [
+    {
+      "ref": "https://opendataproducts.org/v4.1/schema/odps.json",
+      "pointer": "/schema",
+      "ref_type": "schema",
+      "source_spec": "odps",
+      "target_spec": "odps",
+      "source_path": "producto.json"
+    }
+  ],
+  "completeDocument": {
+    "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
+    "version": "4.1",
+    "kind": "DataProduct",
+    "product": {
+      "details": {
+        "name": "Dataset de clientes",
+        "productID": "clientes-001",
+        "type": "dataset",
+        "status": "production",
+        "visibility": "organisation",
+        "description": "Información maestra de clientes para analítica interna.",
+        "productVersion": "1.0.0",
+        "language": [
+          "es"
+        ],
+        "tags": [
+          "clientes",
+          "crm",
+          "analítica"
+        ]
+      },
+      "dataContract": {
+        "type": "ODCS",
+        "contractVersion": "1.0.0",
+        "spec": {
+          "dataset": "clientes",
+          "description": "Esquema lógico del dataset de clientes.",
+          "fields": [
+            {
+              "name": "cliente_id",
+              "dataType": "string",
+              "description": "Identificador único del cliente.",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "name": "nombre",
+              "dataType": "string",
+              "description": "Nombre completo del cliente.",
+              "required": true,
+              "classification": "confidential"
+            },
+            {
+              "name": "email",
+              "dataType": "string",
+              "format": "email",
+              "description": "Correo electrónico del cliente.",
+              "required": false,
+              "classification": "personal"
+            },
+            {
+              "name": "fecha_alta",
+              "dataType": "string",
+              "format": "date",
+              "description": "Fecha de incorporación del cliente.",
+              "required": true,
+              "classification": "internal"
+            },
+            {
+              "name": "saldo",
+              "dataType": "number",
+              "format": "decimal",
+              "description": "Saldo comercial acumulado.",
+              "required": false,
+              "classification": "confidential"
+            }
+          ],
+          "primaryKey": [
+            "cliente_id"
+          ]
+        }
+      },
+      "dataAccess": {
+        "default": {
+          "name": {
+            "es": "Archivo JSON"
+          },
+          "description": {
+            "es": "Descarga del dataset completo en formato JSON."
+          },
+          "outputPortType": "file",
+          "format": "JSON",
+          "accessURL": "https://datos.example.com/clientes.json",
+          "authenticationMethod": "bearer-token",
+          "documentationURL": "https://docs.example.com/clientes"
+        }
+      }
+    }
+  }
+}

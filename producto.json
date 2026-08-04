@@ -1,0 +1,90 @@
+{
+  "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
+  "version": "4.1",
+  "kind": "DataProduct",
+  "product": {
+    "details": {
+      "name": "Dataset de clientes",
+      "productID": "clientes-001",
+      "type": "dataset",
+      "status": "production",
+      "visibility": "organisation",
+      "description": "Información maestra de clientes para analítica interna.",
+      "productVersion": "1.0.0",
+      "language": [
+        "es"
+      ],
+      "tags": [
+        "clientes",
+        "crm",
+        "analítica"
+      ]
+    },
+    "dataContract": {
+      "type": "ODCS",
+      "contractVersion": "1.0.0",
+      "spec": {
+        "dataset": "clientes",
+        "description": "Esquema lógico del dataset de clientes.",
+        "fields": [
+          {
+            "name": "cliente_id",
+            "dataType": "string",
+            "description": "Identificador único del cliente.",
+            "required": true,
+            "classification": "internal"
+          },
+          {
+            "name": "nombre",
+            "dataType": "string",
+            "description": "Nombre completo del cliente.",
+            "required": true,
+            "classification": "confidential"
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "format": "email",
+            "description": "Correo electrónico del cliente.",
+            "required": false,
+            "classification": "personal"
+          },
+          {
+            "name": "fecha_alta",
+            "dataType": "string",
+            "format": "date",
+            "description": "Fecha de incorporación del cliente.",
+            "required": true,
+            "classification": "internal"
+          },
+          {
+            "name": "saldo",
+            "dataType": "number",
+            "format": "decimal",
+            "description": "Saldo comercial acumulado.",
+            "required": false,
+            "classification": "confidential"
+          }
+        ],
+        "primaryKey": [
+          "cliente_id"
+        ]
+      }
+    },
+    "dataAccess": {
+      "default": {
+        "name": {
+          "es": "Archivo JSON"
+        },
+        "description": {
+          "es": "Descarga del dataset completo en formato JSON."
+        },
+        "outputPortType": "file",
+        "format": "JSON",
+        "accessURL": "https://datos.example.com/clientes.json",
+        "authenticationMethod": "bearer-token",
+        "documentationURL": "https://docs.example.com/clientes"
+      }
+    }
+  }
+}
