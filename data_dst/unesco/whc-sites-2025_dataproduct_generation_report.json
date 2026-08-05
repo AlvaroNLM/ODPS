@@ -1,0 +1,30 @@
+{
+  "sourceIntermediate": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_dst\\unesco\\whc-sites-2025_full_information.json",
+  "metadataSource": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\metadata.example.json",
+  "generatedODPS": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_dst\\unesco\\whc-sites-2025_dataproduct.json",
+  "includedSections": [
+    "details"
+  ],
+  "omittedSections": [
+    "details.<idioma>.useCases",
+    "contract",
+    "SLA",
+    "dataQuality",
+    "pricingPlans",
+    "license",
+    "paymentGateways",
+    "productStrategy"
+  ],
+  "transformations": [],
+  "mandatoryFieldsChecked": [
+    "schema",
+    "version",
+    "product",
+    "product.details.es.name",
+    "product.details.es.productID",
+    "product.details.es.visibility",
+    "product.details.es.status",
+    "product.details.es.type"
+  ],
+  "warning": "El script normaliza estructuras, pero la validación final sigue siendo responsabilidad de 03_validate_odps.py."
+}

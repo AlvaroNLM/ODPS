@@ -1,0 +1,24 @@
+{
+  "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
+  "version": "v4.1",
+  "product": {
+    "details": {
+      "es": {
+        "name": "UNESCO World Heritage Sites 2025",
+        "productID": "unesco-whc-2025",
+        "visibility": "public",
+        "status": "draft",
+        "type": "dataset",
+        "description": "Listado de sitios del Patrimonio Mundial de la UNESCO (2025).",
+        "categories": [
+          "Culture and heritage"
+        ],
+        "tags": [
+          "cultural-heritage",
+          "unesco"
+        ],
+        "productVersion": "v1.0.0"
+      }
+    }
+  }
+}

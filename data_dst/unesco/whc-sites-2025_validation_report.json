@@ -1,0 +1,31 @@
+{
+  "document": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_dst\\unesco\\whc-sites-2025_dataproduct.json",
+  "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
+  "jsonSchemaValidation": {
+    "valid": true,
+    "errors": []
+  },
+  "sdkValidation": {
+    "executed": true,
+    "valid": true,
+    "exitCode": 0,
+    "stdout": {
+      "valid": true,
+      "spec": "odps",
+      "kind": "OpenDataProduct",
+      "errors": [],
+      "warnings": [],
+      "hints": [],
+      "path": "data_dst\\unesco\\whc-sites-2025_dataproduct.json",
+      "version": "v4.1"
+    },
+    "stderr": null,
+    "command": [
+      "open-data-products",
+      "validate",
+      "data_dst\\unesco\\whc-sites-2025_dataproduct.json",
+      "--json"
+    ]
+  },
+  "allValid": true
+}
