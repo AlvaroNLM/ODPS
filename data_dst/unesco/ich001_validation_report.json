@@ -2,26 +2,18 @@
   "document": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_dst\\unesco\\ich001_dataproduct.json",
   "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
   "jsonSchemaValidation": {
-    "valid": false,
-    "errors": [
-      {
-        "path": "$.product.dataAccess",
-        "validator": "type",
-        "message": "[{'name': {'en': 'Official XLSX download'}, 'description': {'en': 'Spreadsheet download supplied by the publisher.'}, 'outputPortType': 'file', 'format': 'Excel', 'authenticationMethod': 'none', 'accessURL': 'https://whc.unesco.org/en/list/xlsx/', 'documentationURL': 'https://whc.unesco.org/en/list/'}] is not of type 'object'"
-      }
-    ]
+    "valid": true,
+    "errors": []
   },
   "sdkValidation": {
     "executed": true,
-    "valid": false,
-    "exitCode": 1,
+    "valid": true,
+    "exitCode": 0,
     "stdout": {
-      "valid": false,
+      "valid": true,
       "spec": "odps",
       "kind": "OpenDataProduct",
-      "errors": [
-        "/product/dataAccess: [{'name': {'en': 'Official XLSX download'}, 'description': {'en': 'Spreadsheet download supplied by the publisher.'}, 'outputPortType': 'file', 'format': 'Excel', 'authenticationMethod': 'none', 'accessURL': 'https://whc.unesco.org/en/list/xlsx/', 'documentationURL': 'https://whc.unesco.org/en/list/'}] is not of type 'object'"
-      ],
+      "errors": [],
       "warnings": [],
       "hints": [],
       "path": "data_dst\\unesco\\ich001_dataproduct.json",
@@ -35,5 +27,5 @@
       "--json"
     ]
   },
-  "allValid": false
+  "allValid": true
 }

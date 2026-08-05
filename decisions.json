@@ -1,8 +1,8 @@
 {
   "details": true,
-  "dataHolder": true,
+  "dataHolder": false,
   "useCases": true,
-  "dataAccess": true,
+  "dataAccess": false,
   "dataQuality": true,
   "SLA": true,
   "license": true,

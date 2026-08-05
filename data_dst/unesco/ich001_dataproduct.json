@@ -19,24 +19,6 @@
         ],
         "productVersion": "v1.0.0"
       }
-    },
-    "dataAccess": [
-      {
-        "name": {
-          "en": "Official XLSX download"
-        },
-        "description": {
-          "en": "Spreadsheet download supplied by the publisher."
-        },
-        "outputPortType": "file",
-        "format": "Excel",
-        "authenticationMethod": "none",
-        "accessURL": "https://whc.unesco.org/en/list/xlsx/",
-        "documentationURL": "https://whc.unesco.org/en/list/"
-      }
-    ],
-    "dataHolder": {
-      "legalName": "UNESCO World Heritage Centre"
     }
   }
 }

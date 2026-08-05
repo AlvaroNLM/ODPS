@@ -121,7 +121,176 @@ def load_decisions(path: Path | None) -> dict[str, bool]:
 def load_metadata(path: Path | None) -> dict[str, Any]:
     if path is None:
         return {}
+
     return load_json(path)
+
+
+def normalize_language_value(value: Any, language: str) -> dict[str, str]:
+    """
+    ODPS utiliza objetos por idioma en campos como name y description.
+
+    Ejemplos:
+        "Descarga XLSX" -> {"es": "Descarga XLSX"}
+        {"en": "XLSX download"} -> se conserva
+    """
+    if isinstance(value, dict):
+        return {
+            str(key): str(item)
+            for key, item in value.items()
+            if item not in (None, "")
+        }
+
+    if value in (None, ""):
+        return {}
+
+    return {language: str(value)}
+
+
+def normalize_data_access_item(
+    item: Any,
+    language: str,
+) -> dict[str, Any] | None:
+    """
+    Normaliza un acceso individual al formato DataAccessItem de ODPS.
+    """
+    if not isinstance(item, dict):
+        return None
+
+    normalized = dict(item)
+
+    if "name" in normalized:
+        normalized["name"] = normalize_language_value(
+            normalized["name"],
+            language,
+        )
+
+    if "description" in normalized:
+        normalized["description"] = normalize_language_value(
+            normalized["description"],
+            language,
+        )
+
+    # Alias habituales.
+    if "url" in normalized and "accessURL" not in normalized:
+        normalized["accessURL"] = normalized.pop("url")
+
+    if "documentation" in normalized and "documentationURL" not in normalized:
+        normalized["documentationURL"] = normalized.pop("documentation")
+
+    if "auth" in normalized and "authenticationMethod" not in normalized:
+        normalized["authenticationMethod"] = normalized.pop("auth")
+
+    return normalized
+
+
+def normalize_data_access(
+    value: Any,
+    language: str,
+) -> list[dict[str, Any]] | None:
+    """Normaliza dataAccess como el array exigido por ODPS 4.1."""
+    if value in (None, "", [], {}):
+        return None
+
+    if isinstance(value, list):
+        result = [
+            normalize_data_access_item(item, language)
+            for item in value
+        ]
+
+        return [
+            item
+            for item in result
+            if item is not None
+        ] or None
+
+    if isinstance(value, dict):
+        # Admite también el formato incorrecto anterior:
+        # {"default": {...}}
+        if "default" in value:
+            item = normalize_data_access_item(
+                value["default"],
+                language,
+            )
+            return [item] if item else None
+
+        item = normalize_data_access_item(
+            value,
+            language,
+        )
+        return [item] if item else None
+
+    return None
+
+def normalize_data_holder(value: Any) -> dict[str, Any] | None:
+    if value in (None, "", [], {}):
+        return None
+
+    if isinstance(value, list):
+        value = value[0] if value else None
+
+    if not isinstance(value, dict):
+        return None
+
+    normalized = dict(value)
+
+    if "name" in normalized and "legalName" not in normalized:
+        normalized["legalName"] = normalized.pop("name")
+
+    if "website" in normalized and "URL" not in normalized:
+        normalized["URL"] = normalized.pop("website")
+
+    return normalized
+
+
+def normalize_contract(value: Any) -> dict[str, Any] | None:
+    if value in (None, "", [], {}):
+        return None
+
+    if isinstance(value, list):
+        value = value[0] if value else None
+
+    return dict(value) if isinstance(value, dict) else None
+
+
+def normalize_object_section(value: Any) -> dict[str, Any] | None:
+    if value in (None, "", [], {}):
+        return None
+
+    if isinstance(value, list):
+        if not value:
+            return None
+        if len(value) == 1 and isinstance(value[0], dict):
+            return dict(value[0])
+        return {"items": value}
+
+    return dict(value) if isinstance(value, dict) else None
+
+
+def normalize_section(
+    section: str,
+    value: Any,
+    language: str,
+) -> Any:
+    if section == "dataAccess":
+        return normalize_data_access(value, language)
+
+    if section == "dataHolder":
+        return normalize_data_holder(value)
+
+    if section == "contract":
+        return normalize_contract(value)
+
+    if section in {
+        "SLA",
+        "dataQuality",
+        "pricingPlans",
+        "license",
+        "paymentGateways",
+        "productStrategy",
+    }:
+        return normalize_object_section(value)
+
+    return value
 
 
 def build_details(
@@ -130,6 +299,7 @@ def build_details(
     metadata: dict[str, Any],
 ) -> dict[str, Any]:
     metadata_details = metadata.get("details", {})
+
     if not isinstance(metadata_details, dict):
         metadata_details = {}
 
@@ -190,7 +360,8 @@ def validate_mandatory_values(details: dict[str, Any]) -> None:
     )
 
     missing = [
-        key for key in mandatory
+        key
+        for key in mandatory
         if details.get(key) in (None, "")
     ]
 
@@ -218,7 +389,10 @@ def validate_mandatory_values(details: dict[str, Any]) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Genera una instancia ODPS 4.1 válida en estructura."
+        description=(
+            "Genera una instancia ODPS 4.1 y normaliza automáticamente "
+            "los bloques opcionales más habituales."
+        )
     )
 
     parser.add_argument("input", type=Path)
@@ -249,7 +423,12 @@ def main() -> int:
             "No puede generarse ODPS: details es obligatorio."
         )
 
-    details = build_details(args, source, metadata)
+    details = build_details(
+        args,
+        source,
+        metadata,
+    )
+
     validate_mandatory_values(details)
 
     product: dict[str, Any] = {
@@ -260,8 +439,10 @@ def main() -> int:
 
     omitted: list[str] = []
     included: list[str] = ["details"]
+    transformations: list[dict[str, str]] = []
 
     use_cases = metadata.get("useCases")
+
     if decisions.get("useCases", True):
         if use_cases not in (None, "", [], {}):
             product["details"][args.language]["useCases"] = use_cases
@@ -273,11 +454,31 @@ def main() -> int:
         if not decisions.get(section, True):
             continue
 
-        value = metadata.get(section)
+        # Prioridad:
+        # 1. metadata explícita
+        # 2. búsqueda en el JSON intermedio
+        raw_value = metadata.get(section)
 
-        if value not in (None, "", [], {}):
-            product[section] = value
+        if raw_value in (None, "", [], {}):
+            raw_value = recursive_find(source, {section})
+
+        normalized_value = normalize_section(
+            section,
+            raw_value,
+            args.language,
+        )
+
+        if normalized_value not in (None, "", [], {}):
+            product[section] = normalized_value
             included.append(section)
+
+            if raw_value != normalized_value:
+                transformations.append(
+                    {
+                        "section": section,
+                        "action": "normalized_to_odps_structure",
+                    }
+                )
         else:
             omitted.append(section)
 
@@ -303,6 +504,7 @@ def main() -> int:
         "generatedODPS": str(args.output.resolve()),
         "includedSections": included,
         "omittedSections": omitted,
+        "transformations": transformations,
         "mandatoryFieldsChecked": [
             "schema",
             "version",
@@ -314,9 +516,8 @@ def main() -> int:
             f"product.details.{args.language}.type",
         ],
         "warning": (
-            "Los bloques opcionales solo se incluyen desde --metadata. "
-            "No se copian automáticamente desde datos tabulares para evitar "
-            "crear estructuras ODPS incorrectas."
+            "El script normaliza estructuras, pero la validación final sigue "
+            "siendo responsabilidad de 03_validate_odps.py."
         ),
     }
 
@@ -325,8 +526,20 @@ def main() -> int:
     print(f"ODPS creado: {args.output.resolve()}")
     print(f"Informe de generación: {report_path.resolve()}")
 
+    if transformations:
+        print(
+            "Secciones normalizadas: "
+            + ", ".join(
+                item["section"]
+                for item in transformations
+            )
+        )
+
     if omitted:
-        print("Secciones omitidas: " + ", ".join(omitted))
+        print(
+            "Secciones omitidas: "
+            + ", ".join(omitted)
+        )
 
     return 0
 
