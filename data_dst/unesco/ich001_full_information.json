@@ -1,44 +1,331 @@
 {
-  "source": {
-    "path": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_src\\unesco\\ich001.xlsx",
-    "name": "ich001.xlsx",
-    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-    "size": 1451679,
+  "normalization": {
+    "generatedAt": "2026-08-05T11:31:10.991945+00:00",
+    "sourcePath": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_src\\unesco\\ich001.xlsx",
+    "fileName": "ich001.xlsx",
+    "extension": ".xlsx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "sizeBytes": 1451679,
     "sha256": "c98b33c78c40b43ed9fe7c8c91fabf1626de2a95b70b444d0f83cb2f9dad95b3"
   },
   "content": {
     "kind": "workbook",
     "sheets": {
       "Sheet1": {
-        "kind": "tabular",
         "rowCount": 849,
-        "columns": [
-          "UUID",
-          "ICH Public REF",
-          "Inscription Year",
-          "Title EN",
-          "Title FR",
-          "Description EN",
-          "Description FR",
-          "Type of element EN",
-          "Type of element FR",
-          "Type Acronym",
-          "Countries",
-          "URL EN",
-          "URL FR",
-          "Videos",
-          "Concepts Primary",
-          "Concepts primary names",
-          "Concepts secondary",
-          "Concept secondary names",
-          "World Heritage Sites",
-          "World Heritage",
-          "Images",
-          "Main image",
-          "Main Image Caption EN",
-          "Main Image Caption FR",
-          "Main Image Copyright",
-          "Main Image Author"
+        "fields": [
+          {
+            "name": "UUID",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "672004fe-03cd-496a-94a4-62d6f9bcae5c",
+              "9e0a7413-85a2-4fbc-a70d-74d15c31cfcd",
+              "03121ae1-7697-4610-9721-2a0186765b00"
+            ]
+          },
+          {
+            "name": "ICH Public REF",
+            "observedPythonTypes": [
+              "int"
+            ],
+            "nullable": false,
+            "examples": [
+              2322,
+              2328,
+              2300
+            ]
+          },
+          {
+            "name": "Inscription Year",
+            "observedPythonTypes": [
+              "int"
+            ],
+            "nullable": false,
+            "examples": [
+              2025,
+              2025,
+              2025
+            ]
+          },
+          {
+            "name": "Title EN",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "Traditional Saree weaving art of Tangail",
+              "Boreendo, Bhorindo: ancient dying folk musical instrument, its melodies, knowledge, and skills",
+              "Construction processes of the quincha house and the junta de embarre / embarra"
+            ]
+          },
+          {
+            "name": "Title FR",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "L’art traditionnel du tissage de sari de Tangail",
+              "Le boreendo, bhorindo : un ancien instrument de musique traditionnel en voie de disparition, ses mélodies, connaissances et savoir-faire",
+              "Les processus de construction de la maison quincha et de la junta de embarre/embarra"
+            ]
+          },
+          {
+            "name": "Description EN",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "The saree is a traditional handwoven fabric, characteristic of the Basak and Jhola communities, respectively composed by Hindus and Muslims. It is made from cotton, silk or jute using a special weaving technique. Tangail sarees are characterized by their fine texture, detailed designs and local patterns, making each piece a work of art that reflects local social and cultural practices. The sarees hold strong cultural value and are often worn during major festivals, weddings and celebrations. Men generally lead the main weaving process, including designing, dyeing the yarn and crafting the fabric using the traditional handloom. Women assist by making thread with a traditional wheel, applying rice starch, and adding the final touches. Other family members, including youth, help by preparing the fabric for finishing.\n\nWeavers celebrate their work before festivals and ceremonies. While the saree is the most well-known product of the weaving art of Tangail, the same weaving method is also used to make other types of clothing. The knowledge and skills related to traditional saree weaving are passed down informally within families, through observation and hands-on learning, with children starting to learn from an early age. The tradition not only supports local livelihoods but also reflects a shared cultural identity. Symbols of cultural pride and craftsmanship, these sarees are also displayed at national and international events.",
+              "The boreendo, or bhorindo, is a traditional musical instrument that is deeply rooted in village life and nature amongst the Thari community. It has a hollow, spherical shape with sound holes, and is made of clay that is sun dried and kiln fired. It is played by men, while women are involved in decorating the instrument with clay paint. The boreendo produces sound when air is blown into it, and its tone can be adjusted by tilting the mouthpiece. Its size affects its sound, and recent changes include extra holes to widen its musical range. \n\nThe boreendo is mainly played at winter bonfires, weddings and festivals. The related knowledge and skills were traditionally passed down within certain families through hands-on learning, and some teaching now happens through village schools, guest lectures, cultural festivals and online media. As both a musical and a symbolic instrument, the boreendo encourages community participation and helps preserve local traditions and a connection to nature.",
+              "The construction of mud or clay houses, known as quincha houses, is a traditional building practice commonly found in rural and semi-urban areas in many parts of Panama. These homes are made using a mix of clay soil, hay and natural fibres, along with wood and plants to support the structure. This construction process – called a 'junta de embarre' – requires deep knowledge of local materials and the environment, as well as skill in mixing, shaping and assembling the components.\n\nThe techniques for building quincha houses are passed down informally, especially during community events called mud meetings, when people of all ages come together to learn, help and celebrate. Participants are taught how to prepare and stamp the clay mixture, apply it to walls and build the structure. The practice reinforces values such as teamwork, cooperation and mutual support. It involves several roles, from master builders in charge of designing the structure, to other participants who help prepare the clay, make bricks or tiles and organize labour. Songs, traditional food and music are often part of these communal efforts, turning the construction process into a social and cultural event."
+            ]
+          },
+          {
+            "name": "Description FR",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "Le sari est une étoffe traditionnelle tissée à la main caractéristique des communautés Basak et Jhola, composées respectivement d’hindous et de musulmans. En coton, en soie ou en jute, cette étoffe est réalisée selon une technique spécifique. Les saris de Tangail se caractérisent par leur texture fine, leurs dessins détaillés et leurs motifs locaux, faisant de chaque pièce une œuvre d’art qui reflète les pratiques sociales et culturelles locales. Les saris ont une forte valeur culturelle et sont souvent portés lors des grands festivals, des mariages et de célébrations. Les hommes dirigent généralement le processus de tissage principal, notamment la conception, la teinture du fil et la fabrication du tissu à l’aide du métier à tisser manuel traditionnel. Les femmes aident à fabriquer le fil au moyen d’un rouet traditionnel, à appliquer l’amidon de riz ainsi qu’à apporter les dernières touches. D’autres membres de la famille, y compris des jeunes, aident à préparer le tissu pour la finition.\n\nLes tisserands célèbrent leur travail à l’occasion de festivals et de cérémonies. Si le sari est le produit le plus connu de l’art du tissage de Tangail, la même méthode de tissage est également utilisée pour fabriquer d’autres types de vêtements. Les connaissances et le savoir-faire associés au tissage traditionnel du sari sont transmis de manière informelle au sein des familles, par l’observation et l’apprentissage pratique, les enfants commençant à apprendre dès leur plus jeune âge. Cette tradition permet non seulement de soutenir les moyens de subsistance locaux, mais elle reflète également une identité culturelle partagée. Symboles de la fierté culturelle et du savoir-faire artisanal, ces saris sont également exposés lors de manifestations nationales et internationales.",
+              "Le boreendo, ou bhorindo, est un instrument de musique traditionnel profondément ancré dans la vie du village et dans la nature dans la communauté Thari. Il a une forme creuse et sphérique avec des trous sonores et il est fait d’argile séchée au soleil et cuite dans un four. Il est joué par les hommes, tandis que les femmes décorent l’instrument à l’aide de peinture à l’argile. Le boreendo produit un son lorsqu’on y souffle de l’air, et sa tonalité peut être ajustée en inclinant l’embouchure. Sa taille influe sur sa sonorité, et des modifications récentes ont permis d’ajouter des trous supplémentaires afin d’élargir sa gamme musicale. \n\nLe boreendo est principalement joué lors des feux de joie hivernaux, des mariages et des festivals. Les connaissances et le savoir-faire qui lui sont associés étaient traditionnellement transmis au sein de certaines familles par l’apprentissage pratique. Une partie de cet enseignement est aujourd’hui dispensée dans les écoles de village, lors de conférences, de festivals culturels et par le biais des médias en ligne. Instrument à la fois musical et symbolique, le boreendo encourage la participation de la communauté et contribue à préserver les traditions locales et le lien avec la nature.",
+              "La construction de maisons en terre ou en argile, connues sous le nom de maisons quincha, est une pratique de construction traditionnelle que l’on trouve couramment dans les zones rurales et semi-urbaines dans de nombreuses parties du Panama. Ces maisons sont construites à partir d’un mélange de terre argileuse, de foin et de fibres naturelles, ainsi que de bois et de plantes pour soutenir la structure. Ce processus de construction, appelé junta de embarre, exige une connaissance approfondie des matériaux locaux et de l’environnement, ainsi que des savoir-faire en matière de mélange, de façonnage et d’assemblage des composants.\n\nLes techniques de construction des maisons quincha sont transmises de manière informelle, notamment lors d’événements de la communauté appelés « réunions de boue », au cours desquels des personnes de tous âges se réunissent pour apprendre, s’entraider et faire la fête. Les participants apprennent à préparer le mélange d’argile, à l’appliquer sur les murs et à construire la structure. Cette pratique renforce les valeurs telles que le travail d’équipe, la coopération et le soutien mutuel. Elle implique plusieurs rôles, depuis les maîtres d’œuvre chargés de concevoir la structure, jusqu’aux autres participants qui aident à préparer l’argile, à fabriquer des briques ou des tuiles et à organiser le travail. Les chants, la nourriture et la musique traditionnels font souvent partie de ces efforts de la communauté, transformant le processus de construction en un événement social et culturel."
+            ]
+          },
+          {
+            "name": "Type of element EN",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "Representative List",
+              "Urgent Safeguarding List",
+              "Urgent Safeguarding List"
+            ]
+          },
+          {
+            "name": "Type of element FR",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "Liste représentative",
+              "Liste de sauvegarde urgente",
+              "Liste de sauvegarde urgente"
+            ]
+          },
+          {
+            "name": "Type Acronym",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "RL",
+              "USL",
+              "USL"
+            ]
+          },
+          {
+            "name": "Countries",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "BD",
+              "PK",
+              "PA"
+            ]
+          },
+          {
+            "name": "URL EN",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "https://ich.unesco.org/en/RL/02322",
+              "https://ich.unesco.org/en/USL/02328",
+              "https://ich.unesco.org/en/USL/02300"
+            ]
+          },
+          {
+            "name": "URL FR",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "https://ich.unesco.org/fr/RL/02322",
+              "https://ich.unesco.org/fr/USL/02328",
+              "https://ich.unesco.org/fr/USL/02300"
+            ]
+          },
+          {
+            "name": "Videos",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "[{\"language\": \"en\", \"youtube_videoID\": \"0B-B9x5HzhI\", \"link\": \"https://www.youtube-nocookie.com/v/0B-B9x5HzhI\"}]",
+              "[{\"language\": \"en\", \"youtube_videoID\": \"xPHwqb5YrzA\", \"link\": \"https://www.youtube-nocookie.com/v/xPHwqb5YrzA\"}]",
+              "[{\"language\": \"en\", \"youtube_videoID\": \"jMIO2P_r_uU\", \"link\": \"https://www.youtube-nocookie.com/v/jMIO2P_r_uU\"}]"
+            ]
+          },
+          {
+            "name": "Concepts Primary",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "[{\"name_en\": \"Family role\", \"name_fr\": \"R\\u00f4le de la famille\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept10701\"}, {\"name_en\": \"Technical skills\", \"name_fr\": \"Comp\\u00e9tences techniques\", \"uri\": \"\"}, {\"name_en\": \"Weaving\", \"name_fr\": \"Tissage\", \"uri\": \"\"}]",
+              "[{\"name_en\": \"Instrument making\", \"name_fr\": \"Fabrication d'instruments\", \"uri\": \"\"}, {\"name_en\": \"Pottery\", \"name_fr\": \"Poterie\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept2012\"}, {\"name_en\": \"Wind instruments\", \"name_fr\": \"Instruments \\u00e0 vents\", \"uri\": \"\"}]",
+              "[{\"name_en\": \"Community participation\", \"name_fr\": \"Participation communautaire\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept5861\"}, {\"name_en\": \"Houses\", \"name_fr\": \"Maison\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept2712\"}, {\"name_en\": \"Technical skills\", \"name_fr\": \"Comp\\u00e9tences techniques\", \"uri\": \"\"}]"
+            ]
+          },
+          {
+            "name": "Concepts primary names",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "Family role, Technical skills, Weaving",
+              "Instrument making, Pottery, Wind instruments",
+              "Community participation, Houses, Technical skills"
+            ]
+          },
+          {
+            "name": "Concepts secondary",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "[{\"name_en\": \"Costumes\", \"name_fr\": \"Costumes\", \"uri\": \"\"}, {\"name_en\": \"Craft workers\", \"name_fr\": \"Artisan\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept3043\"}, {\"name_en\": \"Festivity\", \"name_fr\": \"F\\u00eate\", \"uri\": \"\"}, {\"name_en\": \"Income\", \"name_fr\": \"Revenu\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept10894\"}, {\"name_en\": \"Pattern\", \"name_fr\": \"Motif\", \"uri\": \"\"}, {\"name_en\": \"Social gathering\", \"name_fr\": \"Rassemblement\", \"uri\": \"\"}, {\"name_en\": \"Traditional tools\", \"name_fr\": \"Outils traditionnels\", \"uri\": \"\"}]",
+              "[{\"name_en\": \"Apprenticeship\", \"name_fr\": \"Apprentissage (m\\u00e9tiers)\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept2577\"}, {\"name_en\": \"Capacity building\", \"name_fr\": \"Renforcement des capacit\\u00e9s\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept16978\"}, {\"name_en\": \"Craft workers\", \"name_fr\": \"Artisan\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept3043\"}, {\"name_en\": \"Creativity\", \"name_fr\": \"Cr\\u00e9ativit\\u00e9\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept3086\"}, {\"name_en\": \"Festivity\", \"name_fr\": \"F\\u00eate\", \"uri\": \"\"}, {\"name_en\": \"Income\", \"name_fr\": \"Revenu\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept10894\"}, {\"name_en\": \"Intergenerational relationship\", \"name_fr\": \"Relations interg\\u00e9n\\u00e9rationnelles\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept17178\"}, {\"name_en\": \"Kiln\", \"name_fr\": \"Four \\u00e0 c\\u00e9ramique\", \"uri\": \"\"}, {\"name_en\": \"Music education\", \"name_fr\": \"\\u00c9ducation musicale\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept1588\"}, {\"name_en\": \"Recordings\", \"name_fr\": \"Enregistrement\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept505\"}, {\"name_en\": \"Technical skills\", \"name_fr\": \"Comp\\u00e9tences techniques\", \"uri\": \"\"}, {\"name_en\": \"Training courses\", \"name_fr\": \"Stage de formation\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept7299\"}, {\"name_en\": \"Workshops (teaching method)\", \"name_fr\": \"Atelier (m\\u00e9thode p\\u00e9dagogique)\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept3244\"}]",
+              "[{\"name_en\": \"Building materials\", \"name_fr\": \"Mat\\u00e9riau de construction\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept635\"}, {\"name_en\": \"Environmental conservation\", \"name_fr\": \"Conservation de l'environnement\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept6317\"}, {\"name_en\": \"Food preparation\", \"name_fr\": \"Pr\\u00e9paration des aliments\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept11005\"}, {\"name_en\": \"Instrumental music\", \"name_fr\": \"Musique instrumentale\", \"uri\": \"\"}, {\"name_en\": \"Solidarity\", \"name_fr\": \"Solidarit\\u00e9\", \"uri\": \"\"}, {\"name_en\": \"Sustainable development\", \"name_fr\": \"D\\u00e9veloppement durable\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept7775\"}, {\"name_en\": \"Woodworking\", \"name_fr\": \"Travail du bois\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept16968\"}, {\"name_en\": \"Work songs\", \"name_fr\": \"Chants de travail\", \"uri\": \"\"}, {\"name_en\": \"Workshops (teaching method)\", \"name_fr\": \"Atelier (m\\u00e9thode p\\u00e9dagogique)\", \"uri\": \"http://vocabularies.unesco.org/thesaurus/concept3244\"}]"
+            ]
+          },
+          {
+            "name": "Concept secondary names",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "Costumes, Craft workers, Festivity, Income, Pattern, Social gathering, Traditional tools",
+              "Apprenticeship, Capacity building, Craft workers, Creativity, Festivity, Income, Intergenerational relationship, Kiln, Music education, Recordings, Technical skills, Training courses, Workshops (teaching method)",
+              "Building materials, Environmental conservation, Food preparation, Instrumental music, Solidarity, Sustainable development, Woodworking, Work songs, Workshops (teaching method)"
+            ]
+          },
+          {
+            "name": "World Heritage Sites",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "[{\"ref\": \"857\", \"name_en\": \"La Grand-Place, Brussels\", \"name_fr\": \"La Grand-Place de Bruxelles\", \"url\": \"https://whc.unesco.org/en/list/857\"}]",
+              "[{\"ref\": \"566\", \"name_en\": \"Historic City of Sucre\", \"name_fr\": \"Ville historique de Sucre\", \"url\": \"https://whc.unesco.org/en/list/566\"}]",
+              "[{\"ref\": \"709\", \"name_en\": \"Upper Svaneti\", \"name_fr\": \"Haut Svaneti\", \"url\": \"https://whc.unesco.org/en/list/709\"}]"
+            ]
+          },
+          {
+            "name": "World Heritage",
+            "observedPythonTypes": [
+              "bool"
+            ],
+            "nullable": false,
+            "examples": [
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "name": "Images",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "[{\"photoID\": \"18313\", \"mandatoryID\": \"01\", \"order\": \"0\", \"caption_en\": \"The type of saree is a weaver weaves depends on the type of yarn. Therefore, yarn determination is crucial for a weaver. \", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/18313-LRG.jpg\", \"copyright\": \"Bangladesh National Museum, Ministry of Cultural Affairs, 2024\", \"author\": \"Mohammad Khairul Bashar\"}, {\"photoID\": \"18314\", \"mandatoryID\": \"01\", \"order\": \"1\", \"caption_en\": \"The process of weaving a saree begins with dyeing the yarn. Weavers mix dyes in boiling water and immerse the threads. \", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/18314-LRG.jpg\", \"copyright\": \"Bangladesh National Museum, Ministry of Cultural Affairs, 2024\", \"author\": \"Mohammad Khairul Bashar\"}, {\"photoID\": \"18315\", \"mandatoryID\": \"01\", \"order\": \"2\", \"caption_en\": \"Once the yarn is dyed, it is left to dry in the sun. Traditional Tangail sarees are made with beautiful designs on vibrant colored yarns.\", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/18315-LRG.jpg\", \"copyright\": \"Bangladesh National Museum, Ministry of Cultural Affairs, 2024\", \"author\": \"Mohamed Saimum Hasan\"}]",
+              "[{\"photoID\": \"18343\", \"mandatoryID\": \"00\", \"order\": \"0\", \"caption_en\": \"Allah Jurio Kunbhar and Faqeer Zulfiqar are two masters with expert knowledge of crafting and playing the Boreendo. Faqeer Zulfiqar explains the process and discusses the urgent need to safeguard this instrument. \", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/18343-LRG.jpg\", \"copyright\": \"Faraz Ahmad / Culture Department, Sindh, 2023\", \"author\": \"\"}, {\"photoID\": \"18352\", \"mandatoryID\": \"00\", \"order\": \"1\", \"caption_en\": \"Allah Jurio was spinning the pottery wheel while preparing to make the Boreendo using clay.\", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/18352-LRG.jpg\", \"copyright\": \"Faraz Ahmad / Culture Department, Sindh, 2023\", \"author\": \"\"}, {\"photoID\": \"18353\", \"mandatoryID\": \"00\", \"order\": \"2\", \"caption_en\": \"Faqeer Zulfiqar is playing the Boreendo, which is a clay vessel flute with holes.\", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/18353-LRG.jpg\", \"copyright\": \"Faraz Ahmad / Culture Department, Sindh, 2023\", \"author\": \"\"}]",
+              "[{\"photoID\": \"19215\", \"mandatoryID\": \"01\", \"order\": \"0\", \"caption_en\": \"Preparation of the clay soil base to which hay and water is added and mixed and used to cover the quincha house.\", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/19215-LRG.jpg\", \"copyright\": \"MICULTURA 2023, Bernie Garrido\", \"author\": \"\"}, {\"photoID\": \"19216\", \"mandatoryID\": \"01\", \"order\": \"1\", \"caption_en\": \"Previously soaking natural bejucos or lianas in the river for several days, to make them flexible when used for tying structures or walls of a quincha house. \", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/19216-LRG.jpg\", \"copyright\": \"MICI 2018, Bernie Garrido \", \"author\": \"\"}, {\"photoID\": \"19217\", \"mandatoryID\": \"01\", \"order\": \"2\", \"caption_en\": \"Expert bearers build the structure of the house using bamboo or wood firmly tied with bejucos, ta coat it with the clay mix. \", \"caption_fr\": \"\", \"url\": \"https://ich.unesco.org/img/photo/thumb/19217-LRG.jpg\", \"copyright\": \"MICI 2018, Bernie Garrido \", \"author\": \"\"}]"
+            ]
+          },
+          {
+            "name": "Main image",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": false,
+            "examples": [
+              "https://ich.unesco.org/img/photo/thumb/18313-LRG.jpg",
+              "https://ich.unesco.org/img/photo/thumb/18343-LRG.jpg",
+              "https://ich.unesco.org/img/photo/thumb/19215-LRG.jpg"
+            ]
+          },
+          {
+            "name": "Main Image Caption EN",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "The type of saree is a weaver weaves depends on the type of yarn. Therefore, yarn determination is crucial for a weaver.",
+              "Allah Jurio Kunbhar and Faqeer Zulfiqar are two masters with expert knowledge of crafting and playing the Boreendo. Faqeer Zulfiqar explains the process and discusses the urgent need to safeguard this instrument.",
+              "Preparation of the clay soil base to which hay and water is added and mixed and used to cover the quincha house."
+            ]
+          },
+          {
+            "name": "Main Image Caption FR",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "Lou Ducroq, marionnettiste (a gauche) Guillaume Hoedt, responsable de plateau (a droite) répétant la manipulation des marionnettes pour la piece Napoleon & Waterloo",
+              "Photo d'une performance de tchiloli",
+              "Les chanteuses du groupe de Konpa à renommée internationale, Tabou Combo"
+            ]
+          },
+          {
+            "name": "Main Image Copyright",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "Bangladesh National Museum, Ministry of Cultural Affairs, 2024",
+              "Faraz Ahmad / Culture Department, Sindh, 2023",
+              "MICULTURA 2023, Bernie Garrido"
+            ]
+          },
+          {
+            "name": "Main Image Author",
+            "observedPythonTypes": [
+              "str"
+            ],
+            "nullable": true,
+            "examples": [
+              "Mohammad Khairul Bashar",
+              "Nelson Gonçalves",
+              "Mr. Mirazamat Mirabbosov"
+            ]
+          }
         ],
         "records": [
           {

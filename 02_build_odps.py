@@ -1,23 +1,4 @@
 #!/usr/bin/env python3
-"""
-02_build_odps.py
-
-Convierte un JSON intermedio en una instancia ODPS 4.1.
-
-Uso:
-
-python .\02_build_odps.py `
-  .\data_dst\unesco\ich001_full_information.json `
-  .\data_dst\unesco\ich001_dataproduct.json `
-  --decisions .\decisions.json `
-  --name "Patrimonio cultural inmaterial UNESCO" `
-  --product-id "unesco-ich-001" `
-  --visibility public `
-  --status draft `
-  --type dataset `
-  --description "Listado de elementos de patrimonio cultural inmaterial de UNESCO."
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -63,80 +44,22 @@ ALLOWED_TYPES = {
     "bi-directional",
 }
 
-OPTIONAL_COMPONENTS = (
-    "dataHolder",
-    "dataAccess",
-    "dataQuality",
-    "SLA",
-    "license",
+OPTIONAL_SECTIONS = (
     "contract",
-    "productStrategy",
+    "SLA",
+    "dataQuality",
     "pricingPlans",
+    "license",
+    "dataAccess",
+    "dataHolder",
     "paymentGateways",
+    "productStrategy",
 )
-
-
-def parse_arguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Genera una instancia ODPS 4.1 desde un JSON intermedio."
-    )
-
-    parser.add_argument(
-        "input",
-        type=Path,
-        help="JSON intermedio generado por 01_normalize_input.py.",
-    )
-
-    parser.add_argument(
-        "output",
-        type=Path,
-        help="Ruta del JSON ODPS de salida.",
-    )
-
-    parser.add_argument(
-        "--decisions",
-        type=Path,
-        default=Path("decisions.json"),
-        help="Archivo con las decisiones sobre bloques opcionales.",
-    )
-
-    parser.add_argument(
-        "--language",
-        default="es",
-        help="Idioma ISO 639-1 para product.details. Por defecto: es.",
-    )
-
-    parser.add_argument("--name", required=True)
-    parser.add_argument("--product-id", required=True)
-
-    parser.add_argument(
-        "--visibility",
-        required=True,
-        choices=sorted(ALLOWED_VISIBILITY),
-    )
-
-    parser.add_argument(
-        "--status",
-        required=True,
-        choices=sorted(ALLOWED_STATUS),
-    )
-
-    parser.add_argument(
-        "--type",
-        dest="product_type",
-        required=True,
-        choices=sorted(ALLOWED_TYPES),
-    )
-
-    parser.add_argument("--description")
-    parser.add_argument("--value-proposition")
-
-    return parser.parse_args()
 
 
 def load_json(path: Path) -> dict[str, Any]:
     if not path.is_file():
-        raise FileNotFoundError(f"No existe el archivo: {path}")
+        raise FileNotFoundError(f"No existe el archivo: {path.resolve()}")
 
     data = json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -148,57 +71,42 @@ def load_json(path: Path) -> dict[str, Any]:
 
 def save_json(data: Any, path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-
     path.write_text(
-        json.dumps(
-            data,
-            ensure_ascii=False,
-            indent=2,
-            default=str,
-        )
-        + "\n",
+        json.dumps(data, ensure_ascii=False, indent=2, default=str) + "\n",
         encoding="utf-8",
     )
 
 
 def recursive_find(node: Any, aliases: set[str]) -> Any:
-    """
-    Busca recursivamente la primera clave coincidente con contenido no vacío.
-    """
-    normalized_aliases = {alias.lower() for alias in aliases}
+    wanted = {alias.lower() for alias in aliases}
 
     if isinstance(node, dict):
         for key, value in node.items():
-            if (
-                str(key).lower() in normalized_aliases
-                and value not in (None, "", [], {})
-            ):
+            if str(key).lower() in wanted and value not in (None, "", [], {}):
                 return value
 
         for value in node.values():
             result = recursive_find(value, aliases)
-
             if result not in (None, "", [], {}):
                 return result
 
     elif isinstance(node, list):
         for value in node:
             result = recursive_find(value, aliases)
-
             if result not in (None, "", [], {}):
                 return result
 
     return None
 
 
-def load_decisions(path: Path) -> dict[str, bool]:
+def load_decisions(path: Path | None) -> dict[str, bool]:
     defaults = {
         "details": True,
         "useCases": True,
-        **{component: True for component in OPTIONAL_COMPONENTS},
+        **{section: True for section in OPTIONAL_SECTIONS},
     }
 
-    if not path.is_file():
+    if path is None:
         return defaults
 
     supplied = load_json(path)
@@ -210,26 +118,39 @@ def load_decisions(path: Path) -> dict[str, bool]:
     return defaults
 
 
+def load_metadata(path: Path | None) -> dict[str, Any]:
+    if path is None:
+        return {}
+    return load_json(path)
+
+
 def build_details(
     args: argparse.Namespace,
     source: dict[str, Any],
+    metadata: dict[str, Any],
 ) -> dict[str, Any]:
+    metadata_details = metadata.get("details", {})
+    if not isinstance(metadata_details, dict):
+        metadata_details = {}
+
     details: dict[str, Any] = {
-        "name": args.name,
-        "productID": args.product_id,
-        "visibility": args.visibility,
-        "status": args.status,
-        "type": args.product_type,
+        "name": args.name or metadata_details.get("name"),
+        "productID": args.product_id or metadata_details.get("productID"),
+        "visibility": args.visibility or metadata_details.get("visibility"),
+        "status": args.status or metadata_details.get("status"),
+        "type": args.product_type or metadata_details.get("type"),
     }
 
-    description = args.description or recursive_find(
-        source,
-        {"description", "summary"},
+    description = (
+        args.description
+        or metadata_details.get("description")
+        or recursive_find(source, {"description", "summary"})
     )
 
-    value_proposition = args.value_proposition or recursive_find(
-        source,
-        {"valueProposition", "value_proposition"},
+    value_proposition = (
+        args.value_proposition
+        or metadata_details.get("valueProposition")
+        or recursive_find(source, {"valueProposition", "value_proposition"})
     )
 
     if description:
@@ -238,109 +159,98 @@ def build_details(
     if value_proposition:
         details["valueProposition"] = str(value_proposition)
 
+    for optional_key in (
+        "created",
+        "updated",
+        "categories",
+        "standards",
+        "tags",
+        "productVersion",
+        "versionNotes",
+        "issues",
+        "contentSample",
+        "logoURL",
+        "outputFileFormats",
+        "brandSlogan",
+        "recommendedDataProducts",
+    ):
+        if optional_key in metadata_details:
+            details[optional_key] = metadata_details[optional_key]
+
     return details
 
 
-def add_optional_sections(
-    product: dict[str, Any],
-    source: dict[str, Any],
-    decisions: dict[str, bool],
-    language: str,
-) -> list[str]:
-    omitted: list[str] = []
-
-    use_cases = recursive_find(
-        source,
-        {"useCases", "use_cases"},
-    )
-
-    if decisions.get("useCases", True):
-        if use_cases not in (None, "", [], {}):
-            product["details"][language]["useCases"] = use_cases
-        else:
-            omitted.append("details.<idioma>.useCases")
-
-    for component in OPTIONAL_COMPONENTS:
-        if not decisions.get(component, True):
-            continue
-
-        value = recursive_find(
-            source,
-            {component},
-        )
-
-        if value not in (None, "", [], {}):
-            product[component] = value
-        else:
-            omitted.append(component)
-
-    return omitted
-
-
-def validate_required_before_write(
-    document: dict[str, Any],
-    language: str,
-) -> None:
-    required_root = {
-        "schema",
-        "version",
-        "product",
-    }
-
-    missing_root = [
-        key
-        for key in required_root
-        if key not in document
-    ]
-
-    if missing_root:
-        raise ValueError(
-            "Faltan campos obligatorios en la raíz: "
-            + ", ".join(sorted(missing_root))
-        )
-
-    details = (
-        document.get("product", {})
-        .get("details", {})
-        .get(language, {})
-    )
-
-    required_details = {
+def validate_mandatory_values(details: dict[str, Any]) -> None:
+    mandatory = (
         "name",
         "productID",
         "visibility",
         "status",
         "type",
-    }
+    )
 
-    missing_details = [
-        key
-        for key in required_details
+    missing = [
+        key for key in mandatory
         if details.get(key) in (None, "")
     ]
 
-    if missing_details:
+    if missing:
         raise ValueError(
-            f"Faltan campos obligatorios en product.details.{language}: "
-            + ", ".join(sorted(missing_details))
+            "Faltan campos obligatorios de details: "
+            + ", ".join(missing)
+        )
+
+    if details["visibility"] not in ALLOWED_VISIBILITY:
+        raise ValueError(
+            f"visibility no permitido: {details['visibility']!r}"
+        )
+
+    if details["status"] not in ALLOWED_STATUS:
+        raise ValueError(
+            f"status no permitido: {details['status']!r}"
+        )
+
+    if details["type"] not in ALLOWED_TYPES:
+        raise ValueError(
+            f"type no permitido: {details['type']!r}"
         )
 
 
 def main() -> int:
-    args = parse_arguments()
+    parser = argparse.ArgumentParser(
+        description="Genera una instancia ODPS 4.1 válida en estructura."
+    )
+
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--decisions", type=Path)
+    parser.add_argument("--metadata", type=Path)
+    parser.add_argument("--language", default="es")
+    parser.add_argument("--name")
+    parser.add_argument("--product-id")
+    parser.add_argument("--visibility", choices=sorted(ALLOWED_VISIBILITY))
+    parser.add_argument("--status", choices=sorted(ALLOWED_STATUS))
+    parser.add_argument(
+        "--type",
+        dest="product_type",
+        choices=sorted(ALLOWED_TYPES),
+    )
+    parser.add_argument("--description")
+    parser.add_argument("--value-proposition")
+
+    args = parser.parse_args()
 
     source = load_json(args.input)
     decisions = load_decisions(args.decisions)
+    metadata = load_metadata(args.metadata)
 
     if not decisions.get("details", True):
         raise ValueError(
-            "No puede generarse un ODPS válido porque details es obligatorio."
+            "No puede generarse ODPS: details es obligatorio."
         )
 
-    details = build_details(
-        args,
-        source,
-    )
+    details = build_details(args, source, metadata)
+    validate_mandatory_values(details)
 
     product: dict[str, Any] = {
         "details": {
@@ -348,12 +258,28 @@ def main() -> int:
         }
     }
 
-    omitted = add_optional_sections(
-        product=product,
-        source=source,
-        decisions=decisions,
-        language=args.language,
-    )
+    omitted: list[str] = []
+    included: list[str] = ["details"]
+
+    use_cases = metadata.get("useCases")
+    if decisions.get("useCases", True):
+        if use_cases not in (None, "", [], {}):
+            product["details"][args.language]["useCases"] = use_cases
+            included.append("details.<idioma>.useCases")
+        else:
+            omitted.append("details.<idioma>.useCases")
+
+    for section in OPTIONAL_SECTIONS:
+        if not decisions.get(section, True):
+            continue
+
+        value = metadata.get(section)
+
+        if value not in (None, "", [], {}):
+            product[section] = value
+            included.append(section)
+        else:
+            omitted.append(section)
 
     document = {
         "schema": SCHEMA_URL,
@@ -361,60 +287,46 @@ def main() -> int:
         "product": product,
     }
 
-    validate_required_before_write(
-        document,
-        args.language,
+    save_json(document, args.output)
+
+    report_path = args.output.with_name(
+        args.output.stem + "_generation_report.json"
     )
 
-    save_json(
-        document,
-        args.output,
-    )
-
-    generation_report = {
+    report = {
         "sourceIntermediate": str(args.input.resolve()),
+        "metadataSource": (
+            str(args.metadata.resolve())
+            if args.metadata is not None
+            else None
+        ),
         "generatedODPS": str(args.output.resolve()),
-        "omittedBecauseUnavailable": omitted,
-        "includedProductSections": sorted(product.keys()),
-        "requiredFieldsChecked": {
-            "root": [
-                "schema",
-                "version",
-                "product",
-            ],
-            f"product.details.{args.language}": [
-                "name",
-                "productID",
-                "visibility",
-                "status",
-                "type",
-            ],
-        },
+        "includedSections": included,
+        "omittedSections": omitted,
+        "mandatoryFieldsChecked": [
+            "schema",
+            "version",
+            "product",
+            f"product.details.{args.language}.name",
+            f"product.details.{args.language}.productID",
+            f"product.details.{args.language}.visibility",
+            f"product.details.{args.language}.status",
+            f"product.details.{args.language}.type",
+        ],
         "warning": (
-            "La validación estructural no garantiza que los metadatos "
-            "de negocio sean verdaderos. Deben revisarse con una fuente "
-            "autorizada o con el responsable del producto."
+            "Los bloques opcionales solo se incluyen desde --metadata. "
+            "No se copian automáticamente desde datos tabulares para evitar "
+            "crear estructuras ODPS incorrectas."
         ),
     }
 
-    report_path = args.output.with_name(
-        args.output.stem
-        + "_generation_report.json"
-    )
-
-    save_json(
-        generation_report,
-        report_path,
-    )
+    save_json(report, report_path)
 
     print(f"ODPS creado: {args.output.resolve()}")
     print(f"Informe de generación: {report_path.resolve()}")
 
     if omitted:
-        print(
-            "Componentes opcionales omitidos: "
-            + ", ".join(omitted)
-        )
+        print("Secciones omitidas: " + ", ".join(omitted))
 
     return 0
 

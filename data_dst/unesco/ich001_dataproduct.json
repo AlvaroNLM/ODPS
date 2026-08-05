@@ -1,0 +1,42 @@
+{
+  "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
+  "version": "v4.1",
+  "product": {
+    "details": {
+      "es": {
+        "name": "Patrimonio cultural inmaterial UNESCO",
+        "productID": "unesco-ich-001",
+        "visibility": "public",
+        "status": "draft",
+        "type": "dataset",
+        "description": "Listado de elementos de patrimonio cultural inmaterial de UNESCO.",
+        "categories": [
+          "Culture and heritage"
+        ],
+        "tags": [
+          "cultural-heritage",
+          "unesco"
+        ],
+        "productVersion": "v1.0.0"
+      }
+    },
+    "dataAccess": [
+      {
+        "name": {
+          "en": "Official XLSX download"
+        },
+        "description": {
+          "en": "Spreadsheet download supplied by the publisher."
+        },
+        "outputPortType": "file",
+        "format": "Excel",
+        "authenticationMethod": "none",
+        "accessURL": "https://whc.unesco.org/en/list/xlsx/",
+        "documentationURL": "https://whc.unesco.org/en/list/"
+      }
+    ],
+    "dataHolder": {
+      "legalName": "UNESCO World Heritage Centre"
+    }
+  }
+}

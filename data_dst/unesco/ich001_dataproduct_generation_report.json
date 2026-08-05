@@ -1,0 +1,31 @@
+{
+  "sourceIntermediate": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_dst\\unesco\\ich001_full_information.json",
+  "metadataSource": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\metadata.example.json",
+  "generatedODPS": "C:\\Users\\alvar\\repos\\GitHub\\ODPS\\data_dst\\unesco\\ich001_dataproduct.json",
+  "includedSections": [
+    "details",
+    "dataAccess",
+    "dataHolder"
+  ],
+  "omittedSections": [
+    "details.<idioma>.useCases",
+    "contract",
+    "SLA",
+    "dataQuality",
+    "pricingPlans",
+    "license",
+    "paymentGateways",
+    "productStrategy"
+  ],
+  "mandatoryFieldsChecked": [
+    "schema",
+    "version",
+    "product",
+    "product.details.es.name",
+    "product.details.es.productID",
+    "product.details.es.visibility",
+    "product.details.es.status",
+    "product.details.es.type"
+  ],
+  "warning": "Los bloques opcionales solo se incluyen desde --metadata. No se copian automáticamente desde datos tabulares para evitar crear estructuras ODPS incorrectas."
+}
