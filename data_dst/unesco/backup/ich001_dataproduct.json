@@ -1,0 +1,29 @@
+{
+  "schema": "https://opendataproducts.org/v4.1/schema/odps.json",
+  "version": "4.1",
+  "product": {
+    "details": {
+      "es": {
+        "name": "Mi producto",
+        "productID": "producto-001",
+        "visibility": "public",
+        "status": "draft",
+        "type": "dataset"
+      }
+    }
+  },
+  "x-generation-report": {
+    "omittedBecauseUnavailable": [
+      "details.<idioma>.useCases",
+      "dataHolder",
+      "dataAccess",
+      "dataQuality",
+      "SLA",
+      "license",
+      "contract",
+      "productStrategy",
+      "pricingPlans",
+      "paymentGateways"
+    ]
+  }
+}

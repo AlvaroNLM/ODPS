@@ -1,0 +1,8 @@
+open-data-products
+jsonschema
+pandas
+openpyxl
+PyYAML
+beautifulsoup4
+pypdf
+python-docx

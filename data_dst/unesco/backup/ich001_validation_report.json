@@ -1,0 +1,31 @@
+{
+  "jsonSchema": {
+    "valid": false,
+    "errors": [
+      {
+        "path": "$",
+        "message": "Additional properties are not allowed ('x-generation-report' was unexpected)",
+        "validator": "additionalProperties"
+      }
+    ]
+  },
+  "sdk": {
+    "executed": true,
+    "valid": false,
+    "exitCode": 1,
+    "stdout": {
+      "valid": false,
+      "spec": "odps",
+      "kind": "OpenDataProduct",
+      "errors": [
+        "/: Additional properties are not allowed ('x-generation-report' was unexpected)"
+      ],
+      "warnings": [],
+      "hints": [],
+      "path": "data_dst\\unesco\\ich001_dataproduct.json",
+      "version": "4.1"
+    },
+    "stderr": null
+  },
+  "allValid": false
+}

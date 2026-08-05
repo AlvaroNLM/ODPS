@@ -1,0 +1,13 @@
+{
+  "details": true,
+  "dataHolder": true,
+  "useCases": true,
+  "dataAccess": true,
+  "dataQuality": true,
+  "SLA": true,
+  "license": true,
+  "contract": true,
+  "productStrategy": true,
+  "pricingPlans": true,
+  "paymentGateways": true
+}
